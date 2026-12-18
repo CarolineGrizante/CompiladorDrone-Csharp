@@ -16,18 +16,18 @@ O usuário informa uma missão em um arquivo TXT com parâmetros como fazenda, a
 
 
 <div align="center">
-  
-Arquivo TXT
-    ↓
-Lexer — caracteres → tokens
-    ↓
-Parser LL(1) — tokens → missão estruturada
-    ↓
-SemanticAnalyzer — regras, cálculos e compatibilidade
-    ↓
-RelatorioMissao
-    ↓
-Interface WPF — console, tokens, símbolos, métricas e diagnósticos
+
+**Arquivo TXT**  
+↓  
+**Lexer** — caracteres → tokens  
+↓  
+**Parser LL(1)** — tokens → missão estruturada  
+↓  
+**SemanticAnalyzer** — regras, cálculos e compatibilidade  
+↓  
+**RelatorioMissao**  
+↓  
+**Interface WPF** — console, tokens, símbolos, métricas e diagnósticos
 
 </div>
 
