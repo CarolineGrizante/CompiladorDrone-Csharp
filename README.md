@@ -1,123 +1,132 @@
-# Compilador de Missões de Drone - DSL agrícola
+<h1 align="center"> Drone Mission Compiler - Agricultural DSL </h1>
 
-Aplicação acadêmica desenvolvida em **C# e WPF** para analisar arquivos TXT que descrevem missões de drones agrícolas. O projeto implementa um pequeno compilador com análise **léxica, sintática e semântica**, além de consultas a bases JSON de fazendas e de modelos de drones.
+<p align="center">
+  An academic application developed in <strong>C# and WPF</strong> to parse and analyze TXT files describing agricultural drone missions. The project implements a compact compiler featuring <strong>lexical, syntactic, and semantic analysis</strong>, along with lookups against JSON databases of farms and drone models.
+</p>
 
-## Visão geral
+<p align="center">
+  <a href="README.pt-BR.md">🇧🇷 Read in Portuguese</a>
+</p>
 
-O usuário informa uma missão em um arquivo TXT com parâmetros como fazenda, altitude, velocidade, área, bateria, condições meteorológicas, sensor e modelo de drone. A aplicação processa esse arquivo em fases:
+---
+
+## Overview
+
+The user defines a mission in a TXT file with parameters such as farm, altitude, speed, area, battery, weather conditions, sensor, and drone model. The application processes this file in stages:
 
 ```text
-Arquivo TXT
+TXT File
     ↓
-Lexer — caracteres → tokens
+Lexer — characters → tokens
     ↓
-Parser LL(1) — tokens → missão estruturada
+LL(1) Parser — tokens → structured mission
     ↓
-SemanticAnalyzer — regras, cálculos e compatibilidade
+SemanticAnalyzer — rules, calculations & compatibility
     ↓
-RelatorioMissao
+RelatorioMissao (Mission Report)
     ↓
-Interface WPF — console, tokens, símbolos, métricas e diagnósticos
+WPF Interface — console, tokens, symbols, metrics & diagnostics
 ```
 
-## Funcionalidades
+---
 
-- Definição formal do alfabeto da DSL.
-- Reconhecimento de identificadores, números, unidades, status e palavras reservadas.
-- Normalização de sinônimos, como `ALTURA` → `ALTITUDE` e `CAMERA` → `SENSOR`.
-- Identificação de erros léxicos com linha e coluna.
-- Parser descendente recursivo baseado em uma gramática LL(1).
-- Identificação de erros sintáticos e recuperação por sincronização.
-- Validação semântica de unidades, faixas, valores positivos e parâmetros duplicados.
-- Consulta a fazendas fictícias com coordenadas, relevo e obstáculos.
-- Cálculo didático de rota, cobertura, consumo de bateria e memória.
-- Avaliação de vento, umidade, chuva, nuvens e iluminação.
-- Verificação de RTH, VLOS/BVLOS, Terrain Following, regulamentação e anticolisão.
-- Seleção de modelo por meio do comando `DRONE = ...`.
-- Verificação de compatibilidade entre missão e perfil técnico do drone.
-- Interface WPF com editor, console separado por categorias, tabela de símbolos e painel de análise.
-- Exemplos de sucesso, sinônimos, erros léxicos, erros sintáticos, erros semânticos, autonomia, meteorologia, risco e incompatibilidade técnica.
+## Features
 
-## Interface e exemplos
+- Formal definition of the DSL alphabet
+- Recognition of identifiers, numbers, units, statuses, and reserved keywords
+- Synonym normalization, such as `ALTURA` → `ALTITUDE` and `CAMERA` → `SENSOR`
+- Lexical error detection with line and column numbers
+- Recursive-descent parser based on an LL(1) grammar
+- Syntactic error detection and panic-mode recovery via synchronization
+- Semantic validation of units, ranges, positive values, and duplicate parameters
+- Lookup against fictional farms containing coordinates, terrain, and obstacles
+- Didactic calculation of route, coverage, battery consumption, and memory usage
+- Evaluation of wind, humidity, rain, cloud cover, and lighting
+- Verification of RTH, VLOS/BVLOS, Terrain Following, regulations, and anti-collision
+- Drone model selection via the `DRONE = ...` command
+- Compatibility check between mission requirements and the drone's technical profile
+- WPF interface featuring an editor, categorized console, symbol table, and analysis panel
+- Test examples covering success, synonyms, lexical/syntactic/semantic errors, autonomy, weather, risk, and technical incompatibility
 
-### Missão completa
+---
 
-![Exemplo de missão completa](Imagens/ExemploPerfeito.png)
+## Interface and Examples
 
-### Missão com sinônimos
+### Complete Mission
+![Complete mission example](Imagens/ExemploPerfeito.png)
 
-![Missão com sinônimos](Imagens/MissaoSinonimo.png)
+### Mission with Synonyms
+![Mission with synonyms](Imagens/MissaoSinonimo.png)
 
-### Diagnóstico de erro léxico
+### Lexical Error Diagnostic
+![Lexical error](Imagens/ErroLexico.png)
 
-![Erro léxico](Imagens/ErroLexico.png)
+### Syntactic Error Diagnostic
+![Syntactic error](Imagens/ErroSintatico.png)
 
-### Diagnóstico de erro sintático
+### Semantic Error Diagnostic
+![Semantic error](Imagens/ErroSemantico.png)
 
-![Erro sintático](Imagens/ErroSintatico.png)
+### Weather Alert
+![Wind alert](Imagens/AlertaVento.png)
 
-### Diagnóstico de erro semântico
+---
 
-![Erro semântico](Imagens/ErroSemantico.png)
+## Requirements
 
-### Alerta meteorológico
+- Windows 10 or higher
+- Visual Studio 2022 or later with the **Desktop development with .NET** workload, or a compatible .NET SDK
+- .NET 10 for the current project
+- WPF application support
 
-![Alerta de vento](Imagens/AlertaVento.png)
+The project targets `net10.0-windows` and has `EnableWindowsTargeting` enabled to allow building in compatible environments, though running the graphical interface requires Windows.
 
-## Requisitos
+---
 
-- Windows 10 ou superior.
-- Visual Studio 2022 ou posterior, com o workload **Desktop development with .NET**; ou .NET SDK compatível com o alvo do projeto.
-- .NET 10 para o projeto atual.
-- Suporte a aplicações WPF.
+## How to Run
 
-O projeto utiliza `net10.0-windows` e possui `EnableWindowsTargeting` habilitado para permitir a compilação em ambientes compatíveis, mas a execução da interface é destinada ao Windows.
-
-## Como executar
-
-1. Clone o repositório:
-
+1. Clone the repository:
    ```bash
-   git clone https://github.com/CarolineGrizante/CompiladorDrone-Csharp
+   git clone [https://github.com/CarolineGrizante/CompiladorDrone-Csharp.git](https://github.com/CarolineGrizante/CompiladorDrone-Csharp.git)
    cd CompiladorDrone-Csharp
    ```
 
-2. Abra `CompiladorDrone.sln` no Visual Studio, caso a solução esteja incluída, ou abra `CompiladorDrone.csproj`.
+2. Open `CompiladorDrone.sln` in Visual Studio (if included), or open `CompiladorDrone.csproj`.
 
-3. Confirme que os arquivos abaixo estão presentes e são copiados para a saída:
-
+3. Confirm that the following files are present and copied to the output directory:
    ```text
    Dados/fazendas.json
    Dados/drones.json
    Exemplos/*.txt
    ```
 
-4. Compile e execute:
-
+4. Build and run:
    ```bash
    dotnet build CompiladorDrone.csproj
    dotnet run --project CompiladorDrone.csproj
    ```
 
-5. Na interface, carregue um exemplo pelo menu ou use **Abrir TXT** para selecionar um arquivo de missão.
+5. In the interface, load an example from the menu or click **Abrir TXT** (*Open TXT*) to select a mission file.
 
-> Como o projeto utiliza WPF, a execução da janela gráfica deve ser feita no Windows.
+> Since this project uses WPF, running the graphical window requires Windows.
 
-## Formato da missão
+---
 
-Uma missão começa com o cabeçalho:
+## Mission Format
+
+A mission starts with the header:
 
 ```txt
 DEFINIR MISSAO
 ```
 
-Depois, os parâmetros seguem a forma geral:
+Then, parameters follow the general form:
 
 ```txt
-PARAMETRO = VALOR [UNIDADE]
+PARAMETER = VALUE [UNIT]
 ```
 
-Exemplo completo:
+Complete example:
 
 ```txt
 DEFINIR MISSAO
@@ -145,189 +154,165 @@ ANTI_COLISAO = ATIVO
 REGULAMENTACAO = SISANT_OK
 ```
 
-## Fases do compilador
+---
 
-### 1. Análise léxica — Lexer.cs
+## Compiler Phases
 
-O Lexer lê os caracteres e agrupa lexemas em tokens. Alguns exemplos:
+### 1. Lexical Analysis — `Lexer.cs`
 
-| Entrada | Token |
+The Lexer reads characters and groups lexemes into tokens. Examples:
+
+| Input | Token |
 |---|---|
-| ALTITUDE | TK_ALTITUDE |
-| DRONE_AGRI_A1 | TK_IDENTIFICADOR |
-| 80 | TK_NUMERO |
-| m | TK_UNIDADE |
-| = | TK_ATRIBUICAO |
+| `ALTITUDE` | `TK_ALTITUDE` |
+| `DRONE_AGRI_A1` | `TK_IDENTIFICADOR` |
+| `80` | `TK_NUMERO` |
+| `m` | `TK_UNIDADE` |
+| `=` | `TK_ATRIBUICAO` |
 
-Um símbolo fora do alfabeto, como `@`, gera um diagnóstico léxico, normalmente `LEX001`.
+A symbol outside the alphabet, such as `@`, triggers a lexical diagnostic (typically `LEX001`).
 
-### 2. Análise sintática — Parser.cs
+### 2. Syntactic Analysis — `Parser.cs`
 
-O Parser verifica se os tokens estão na ordem esperada pela gramática. Ele reconhece o cabeçalho e comandos no formato:
+The Parser verifies that tokens appear in the order expected by the grammar. It recognizes the header and commands formatted as:
 
 ```text
 comando ::= parametro '=' valor unidade_opcional
 ```
 
-Exemplo de erro sintático:
+Syntactic error example:
 
 ```txt
 ALTITUDE 80 m
 ```
 
-Nesse caso, falta o operador `=` e o Parser gera um diagnóstico sintático.
+Here, the `=` operator is missing, causing the Parser to emit a syntactic diagnostic.
 
-### 3. Análise semântica — SemanticAnalyzer.cs
+### 3. Semantic Analysis — `SemanticAnalyzer.cs`
 
-A análise semântica verifica se a missão possui significado válido no domínio. Entre as verificações estão:
+Semantic analysis verifies whether the mission has valid meaning within the domain. Checks include:
+- Required units
+- Positive values and valid ranges
+- Existing farm lookup
+- Altitude relative to obstacles
+- Weather conditions
+- Battery autonomy and reserve
+- Coverage and overlap
+- Estimated memory usage
+- Regulatory compliance
+- Collision risk
+- Compatibility between mission requirements and drone specs
 
-- unidades obrigatórias
-- valores positivos e faixas válidas
-- fazenda existente
-- altitude em relação aos obstáculos
-- condições meteorológicas
-- autonomia e reserva de bateria
-- cobertura e sobreposição
-- memória estimada
-- regulamentação
-- risco de colisão
-- compatibilidade entre missão e drone
-
-Uma entrada pode ser lexical e sintaticamente correta, mas semanticamente inválida. Por exemplo:
+An input can be lexically and syntactically valid yet semantically invalid. For example:
 
 ```txt
 ALTITUDE = 80 km
 ```
 
-A estrutura é válida, mas a altitude deve utilizar a unidade `m`.
+The structure is valid, but altitude must use the unit `m`.
 
-## Modelos de drones
+---
 
-Os modelos são carregados de Dados/drones.json. Os dados são fictícios e servem para demonstrar a análise semântica.
+## Drone Models
 
-| ID | Sensor | Bateria | Velocidade máxima | Teto | Alcance |
+Models are loaded from `Dados/drones.json`. All data is fictional and used to demonstrate semantic analysis.
+
+| ID | Sensor | Battery | Max Speed | Ceiling | Range |
 |---|---|---:|---:|---:|---:|
-| DRONE_AGRI_A1 | MULTIESPECTRAL | 30000 mAh | 36 km/h | 120 m | 8 km |
-| DRONE_AGRI_B2 | RGB | 20000 mAh | 25 km/h | 100 m | 4 km |
-| DRONE_LIDAR_C3 | LIDAR | 40000 mAh | 30 km/h | 80 m | 6 km |
+| `DRONE_AGRI_A1` | `MULTIESPECTRAL` | 30000 mAh | 36 km/h | 120 m | 8 km |
+| `DRONE_AGRI_B2` | `RGB` | 20000 mAh | 25 km/h | 100 m | 4 km |
+| `DRONE_LIDAR_C3` | `LIDAR` | 40000 mAh | 30 km/h | 80 m | 6 km |
 
-O analisador compara, por exemplo:
+The analyzer compares, for instance:
+- Requested sensor vs. available sensor
+- Requested GSD vs. model's minimum GSD
+- Mission speed vs. maximum speed
+- Altitude vs. flight ceiling
+- Mission radius vs. safe range
+- Wind speed vs. drone wind resistance
+- Specified battery vs. registered capacity
+- Anti-collision, Terrain Following, and RTH support
 
-- sensor solicitado e sensor disponível
-- GSD solicitado e GSD mínimo do modelo
-- velocidade da missão e velocidade máxima
-- altitude e teto de voo
-- raio da missão e alcance seguro
-- vento e resistência do drone
-- bateria informada e capacidade cadastrada
-- anticolisão, Terrain Following e RTH
+---
 
-## Bases de dados
+## Databases
 
 ### `Dados/fazendas.json`
+Contains fictional properties including farm ID, property name, coordinates, terrain type, obstacles, and maximum obstacle height.
 
-Contém propriedades fictícias com informações como:
+### `Dados/drones.json`
+Contains technical profiles for each model, including sensor, resolution, minimum GSD, operational altitude, flight ceiling, max speed, range, battery, max flight time, wind resistance, moisture/rain protection, anti-collision, Terrain Following, and RTH.
 
-- identificador da fazenda;
-- nome da propriedade;
-- coordenadas;
-- tipo de relevo;
-- obstáculos;
-- altura máxima dos obstáculos.
+---
 
-### Dados/drones.json
+## Diagnostic Examples
 
-Contém os perfis técnicos dos modelos, incluindo:
-
-- sensor
-- resolução
-- GSD mínimo
-- altitude operacional
-- teto de voo
-- velocidade máxima
-- alcance
-- bateria
-- tempo máximo de voo
-- resistência ao vento
-- proteção contra umidade e chuva
-- anticolisão
-- Terrain Following
-- RTH
-
-## Exemplos de diagnóstico
-
-| Código | Fase | Significado |
+| Code | Phase | Meaning |
 |---|---|---|
-| LEX001 | Léxica | Caractere fora do alfabeto |
-| SYN001–SYN004 | Sintática | Cabeçalho, atribuição ou valor inválido |
-| SEM001–SEM010 | Semântica | Parâmetro, unidade, faixa ou valor inválido |
-| GEO001–GEO002 | Geográfica | Fazenda ou coordenadas não localizadas/localizadas |
-| GPS001–GPS002 | Segurança | Alerta ou risco relacionado a obstáculos |
-| MET001–MET005 | Meteorológica | Condição de vento, chuva, nuvens, umidade ou iluminação |
-| AUT001, AUT003, AUT004 | Autonomia | Área ou bateria da missão |
-| REG001–REG002 | Regulamentação | Regulamentação ausente ou não permitida |
-| DRN001–DRN015| Drone | Incompatibilidade entre missão e equipamento |
-| APP001 | Aplicação | Falha de infraestrutura, como JSON ausente |
+| `LEX001` | Lexical | Character outside the alphabet |
+| `SYN001–SYN004` | Syntactic | Invalid header, assignment, or value |
+| `SEM001–SEM010` | Semantic | Invalid parameter, unit, range, or value |
+| `GEO001–GEO002` | Geographic | Farm or coordinates not found/found |
+| `GPS001–GPS002` | Safety | Obstacle-related warning or risk |
+| `MET001–MET005` | Meteorological | Wind, rain, cloud, humidity, or lighting condition |
+| `AUT001, AUT003, AUT004` | Autonomy | Mission area or battery issue |
+| `REG001–REG002` | Regulatory | Missing or disallowed regulation |
+| `DRN001–DRN015` | Drone | Incompatibility between mission and equipment |
+| `APP001` | Application | Infrastructure failure, such as a missing JSON file |
 
-## Exemplos de teste
+---
 
-A pasta Exemplos/ contém casos para demonstrar:
+## Test Examples
 
-- missão válida
-- sinônimos
-- caractere fora do alfabeto
-- atribuição ausente
-- unidade incompatível
-- vento acima do limite
-- risco crítico de colisão
-- autonomia insuficiente
-- coordenadas e regulamentação
-- chuva, nuvens, GSD e BVLOS
-- incompatibilidade técnica do drone
+The `Exemplos/` folder contains test cases demonstrating:
+- Valid mission
+- Synonyms
+- Out-of-alphabet character
+- Missing assignment operator
+- Incompatible unit
+- Wind above limit
+- Critical collision risk
+- Insufficient autonomy
+- Coordinates and regulations
+- Rain, clouds, GSD, and BVLOS
+- Technical drone incompatibility
 
-Para uma apresentação, recomenda-se executar nesta ordem:
+For a live presentation, the recommended execution order is:
+1. `01_missao_sucesso_completa.txt`
+2. `03_missao_sinonimos_completa.txt`
+3. `04_erro_lexico_caractere.txt`
+4. `05_erro_sintatico_atribuicao.txt`
+5. `06_erro_semantico_unidade.txt`
+6. `13_incompatibilidade_drone.txt`
 
-1. 01_missao_sucesso_completa.txt
-2. 03_missao_sinonimos_completa.txt
-3. 04_erro_lexico_caractere.txt
-4. 05_erro_sintatico_atribuicao.txt
-5. 06_erro_semantico_unidade.txt
-6. 13_incompatibilidade_drone.txt
+---
 
-## Limitações
+## ⚠️ Limitations
 
-Este projeto é uma implementação acadêmica. Portanto:
+This is an academic implementation. Therefore:
+- Farm and drone data is fictional.
+- GeoGIS does not query real maps.
+- Consumption and coverage calculations are didactic approximations.
+- Sensors are registered, but no actual image processing or NDVI calculation is performed.
+- Rain, RTH, VLOS/BVLOS, and Terrain Following are validation rules, not physical controls.
+- Risk levels are categorical, not statistical probabilities.
+- The system does not replace real flight safety procedures or aviation regulations.
 
-- os dados das fazendas e dos drones são fictícios
-- o GeoGIS não consulta mapas reais
-- os cálculos de consumo e cobertura são aproximações didáticas
-- o sensor é registrado, mas não há processamento real de imagens ou cálculo de NDVI
-- chuva, RTH, VLOS/BVLOS e Terrain Following são regras de validação, não controles físicos
-- o nível de risco é categórico, não uma probabilidade estatística
-- o sistema não substitui procedimentos de segurança ou regulamentação de voo
+---
 
-## Contexto acadêmico
+## Academic Context
 
-O projeto demonstra, em uma aplicação prática, conceitos de:
+Developed for the **Theory of Computation and Compilers** course in Computer Engineering, this project practically demonstrates:
+- Formal alphabets and languages
+- Regular expressions & deterministic finite automata (DFA)
+- Lexemes, tokens, normalization, and synonyms
+- EBNF grammars & LL(1) Parsing
+- Symbol tables & semantic analysis
+- Error handling & external data integration
+- Graphical interface for compiler inspection
 
-- alfabetos e linguagens formais
-- expressões regulares
-- autômatos finitos determinísticos
-- lexemas e tokens
-- normalização e sinônimos
-- gramáticas EBNF
-- Parser LL(1)
-- tabela de símbolos
-- análise semântica
-- tratamento de erros
-- integração com dados externos
-- interface gráfica para inspeção do compilador
+---
 
-## Autoria
+## 📄 License
 
-Projeto acadêmico da disciplina **Teoria da Computação e Compiladores** — Engenharia da Computação.
-
-- Caroline da Silva Grizante — RA 114105
-- Emilly Emanuelly R. dos Santos — RA 114095
-- Marcela Lovatto — RA 113926
-
+This project is open source and available under the [MIT License](LICENSE).
