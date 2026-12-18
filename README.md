@@ -14,19 +14,21 @@
 
 The user defines a mission in a TXT file with parameters such as farm, altitude, speed, area, battery, weather conditions, sensor, and drone model. The application processes this file in stages:
 
-```text
-TXT File
-    ↓
-Lexer — characters → tokens
-    ↓
-LL(1) Parser — tokens → structured mission
-    ↓
-SemanticAnalyzer — rules, calculations & compatibility
-    ↓
-RelatorioMissao (Mission Report)
-    ↓
-WPF Interface — console, tokens, symbols, metrics & diagnostics
-```
+<div align="center">
+
+**TXT File**  
+↓  
+**Lexer** — characters → tokens  
+↓  
+**LL(1) Parser** — tokens → structured mission  
+↓  
+**SemanticAnalyzer** — rules, calculations & compatibility  
+↓  
+**RelatorioMissao** (Mission Report)  
+↓  
+**WPF Interface** — console, tokens, symbols, metrics & diagnostics
+
+</div>
 
 ---
 
