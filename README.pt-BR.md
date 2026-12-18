@@ -14,7 +14,9 @@
 
 O usuário informa uma missão em um arquivo TXT com parâmetros como fazenda, altitude, velocidade, área, bateria, condições meteorológicas, sensor e modelo de drone. A aplicação processa esse arquivo em fases:
 
-```text
+
+<div align="center">
+  
 Arquivo TXT
     ↓
 Lexer — caracteres → tokens
@@ -26,7 +28,8 @@ SemanticAnalyzer — regras, cálculos e compatibilidade
 RelatorioMissao
     ↓
 Interface WPF — console, tokens, símbolos, métricas e diagnósticos
-```
+
+</div>
 
 ---
 
